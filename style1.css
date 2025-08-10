@@ -1,0 +1,130 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: #f4f4f4;
+    color: #333;
+    transition: background 0.3s, color 0.3s;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    background: #0077ff;
+    color: white;
+}
+
+h1 {
+    font-size: 1.8rem;
+}
+
+button {
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    background: white;
+    color: #0077ff;
+    font-weight: bold;
+}
+
+.filter-buttons {
+    text-align: center;
+    margin: 15px;
+}
+
+.filter-btn {
+    background: #ddd;
+    margin: 5px;
+}
+
+.filter-btn.active {
+    background: #0077ff;
+    color: white;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    padding: 20px;
+}
+
+.gallery-item {
+    overflow: hidden;
+    border-radius: 10px;
+    position: relative;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+    cursor: pointer;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+/* Lightbox */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9);
+}
+
+.lightbox-content {
+    display: block;
+    max-width: 90%;
+    max-height: 80%;
+    margin: auto;
+    margin-top: 50px;
+}
+
+.close, .prev, .next {
+    position: absolute;
+    color: white;
+    font-size: 40px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.close {
+    top: 20px;
+    right: 30px;
+}
+
+.prev {
+    top: 50%;
+    left: 0;
+}
+
+.next {
+    top: 50%;
+    right: 0;
+}
+
+/* Dark Mode */
+body.dark {
+    background: #111;
+    color: white;
+}
+
+body.dark header {
+    background: #333;
+}
+
+body.dark .filter-btn {
+    background: #555;
+    color: white;
+}
